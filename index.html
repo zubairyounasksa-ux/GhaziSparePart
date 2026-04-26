@@ -27,521 +27,198 @@
     --shadow-sm: 0 2px 12px rgba(0,0,0,0.3);
     --transition: 0.22s cubic-bezier(.4,0,.2,1);
   }
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  /* Background grid texture */
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
   body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(249,115,22,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(249,115,22,0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-    z-index: 0;
+    content: ''; position: fixed; inset: 0;
+    background-image: linear-gradient(rgba(249,115,22,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(249,115,22,0.03) 1px, transparent 1px);
+    background-size: 40px 40px; pointer-events: none; z-index: 0;
   }
 
-  /* ── HEADER ── */
+  /* HEADER */
   header {
-    position: relative;
-    z-index: 10;
+    position: relative; z-index: 10;
     background: linear-gradient(135deg, #0e1520 0%, #141f33 60%, #1a2540 100%);
     border-bottom: 1px solid var(--border);
     padding: 0 2rem;
     box-shadow: 0 1px 0 rgba(249,115,22,0.12), var(--shadow);
   }
-
   .header-inner {
-    max-width: 1280px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 72px;
-    gap: 1rem;
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px; gap: 1rem;
   }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
+  .brand { display: flex; align-items: center; gap: 14px; }
   .brand-icon {
     width: 42px; height: 42px;
     background: linear-gradient(135deg, var(--accent), var(--accent2));
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 20px;
-    box-shadow: 0 0 18px var(--accent-glow);
-    flex-shrink: 0;
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; box-shadow: 0 0 18px var(--accent-glow); flex-shrink: 0;
   }
-
   .brand-text h1 {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 1.25rem;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.25rem;
     letter-spacing: -0.02em;
     background: linear-gradient(90deg, #f97316, #fbbf24);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    line-height: 1;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; line-height: 1;
   }
-
   .brand-text span {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    font-family: 'DM Mono', monospace;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.7rem; color: var(--text-muted);
+    font-family: 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase;
   }
+  .header-right { display: flex; align-items: center; gap: 16px; }
 
-  .header-meta {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--text-muted);
+  .sync-status {
+    display: flex; align-items: center; gap: 7px;
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    padding: 5px 12px; border-radius: 20px;
+    border: 1px solid var(--border); background: var(--surface2);
+    transition: all 0.3s; white-space: nowrap;
   }
+  .sync-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .sync-status.ok     { border-color: rgba(34,211,163,0.35); color: var(--success); }
+  .sync-status.ok     .sync-dot { background: var(--success); box-shadow: 0 0 8px var(--success); animation: pulse 2s infinite; }
+  .sync-status.err    { border-color: rgba(239,68,68,0.35); color: var(--danger); }
+  .sync-status.err    .sync-dot { background: var(--danger); }
+  .sync-status.loading{ border-color: rgba(251,191,36,0.35); color: var(--accent2); }
+  .sync-status.loading .sync-dot { background: var(--accent2); animation: pulse 0.7s infinite; }
 
-  .live-dot {
-    width: 7px; height: 7px;
-    background: var(--success);
-    border-radius: 50%;
-    box-shadow: 0 0 8px var(--success);
-    animation: pulse 2s infinite;
-  }
+  .header-meta { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--text-muted); }
 
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.8); }
-  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+  @keyframes spin   { to{transform:rotate(360deg)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes rowIn  { from{opacity:0;transform:translateX(-8px)} to{opacity:1;transform:translateX(0)} }
 
-  /* ── MAIN ── */
-  main {
-    position: relative;
-    z-index: 1;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 2rem 2rem 4rem;
-  }
+  /* MAIN */
+  main { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 2rem 2rem 4rem; }
 
-  /* ── SUMMARY CARDS ── */
-  .summary-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-    margin-bottom: 2rem;
-  }
-
+  /* SUMMARY CARDS */
+  .summary-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1rem; margin-bottom: 2rem; }
   .stat-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.4rem 1.6rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.4rem 1.6rem; display: flex; align-items: center; gap: 1rem;
     box-shadow: var(--shadow-sm);
     transition: border-color var(--transition), transform var(--transition);
     animation: fadeUp 0.4s ease both;
   }
-
-  .stat-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-  }
-
-  .stat-card:nth-child(1) { animation-delay: 0.05s; }
-  .stat-card:nth-child(2) { animation-delay: 0.1s; }
-
-  .stat-icon {
-    width: 46px; height: 46px;
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.3rem;
-    flex-shrink: 0;
-  }
-
+  .stat-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .stat-card:nth-child(1){animation-delay:.05s} .stat-card:nth-child(2){animation-delay:.1s}
+  .stat-icon { width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0; }
   .stat-icon.orange { background: rgba(249,115,22,0.12); }
   .stat-icon.amber  { background: rgba(251,191,36,0.12); }
+  .stat-info label  { font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;font-family:'DM Mono',monospace;display:block;margin-bottom:4px; }
+  .stat-info .val   { font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;line-height:1;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
 
-  .stat-info label {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-family: 'DM Mono', monospace;
-    display: block;
-    margin-bottom: 4px;
-  }
+  /* WORKSPACE */
+  .workspace { display: grid; grid-template-columns: 340px 1fr; gap: 1.5rem; align-items: start; }
+  @media(max-width:900px){ .workspace{grid-template-columns:1fr} }
 
-  .stat-info .val {
-    font-family: 'Syne', sans-serif;
-    font-size: 2rem;
-    font-weight: 800;
-    line-height: 1;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    transition: all 0.3s;
-  }
-
-  /* ── GRID LAYOUT ── */
-  .workspace {
-    display: grid;
-    grid-template-columns: 340px 1fr;
-    gap: 1.5rem;
-    align-items: start;
-  }
-
-  @media (max-width: 900px) {
-    .workspace { grid-template-columns: 1fr; }
-  }
-
-  /* ── FORM CARD ── */
+  /* FORM CARD */
   .form-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.6rem;
-    box-shadow: var(--shadow-sm);
-    position: sticky;
-    top: 1.5rem;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.6rem; box-shadow: var(--shadow-sm);
+    position: sticky; top: 1.5rem;
     animation: fadeUp 0.4s ease 0.15s both;
   }
-
-  .card-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 1.2rem;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .card-title .chip {
-    font-size: 0.65rem;
-    font-family: 'DM Mono', monospace;
-    background: var(--accent-glow);
-    color: var(--accent);
-    border: 1px solid rgba(249,115,22,0.25);
-    padding: 2px 8px;
-    border-radius: 20px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .form-group {
-    margin-bottom: 1rem;
-  }
-
-  .form-group label {
-    display: block;
-    font-size: 0.72rem;
-    font-family: 'DM Mono', monospace;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 6px;
-  }
-
+  .card-title { font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text);margin-bottom:1.2rem;display:flex;align-items:center;gap:8px; }
+  .chip { font-size:.65rem;font-family:'DM Mono',monospace;background:var(--accent-glow);color:var(--accent);border:1px solid rgba(249,115,22,0.25);padding:2px 8px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display:block;font-size:.72rem;font-family:'DM Mono',monospace;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px; }
   .form-group input {
-    width: 100%;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 0.65rem 0.9rem;
-    font-size: 0.9rem;
-    font-family: 'DM Sans', sans-serif;
-    color: var(--text);
-    outline: none;
-    transition: border-color var(--transition), box-shadow var(--transition);
+    width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);
+    padding:.65rem .9rem;font-size:.9rem;font-family:'DM Sans',sans-serif;color:var(--text);
+    outline:none;transition:border-color var(--transition),box-shadow var(--transition);
   }
-
-  .form-group input:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-glow);
-  }
-
-  .form-group input::placeholder {
-    color: var(--text-dim);
-  }
-
+  .form-group input:focus  { border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow); }
+  .form-group input::placeholder { color:var(--text-dim); }
   .btn-add {
-    width: 100%;
-    padding: 0.75rem;
-    background: linear-gradient(135deg, #f97316, #fb923c);
-    color: #fff;
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 0.95rem;
-    letter-spacing: 0.02em;
-    border: none;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    box-shadow: 0 4px 16px rgba(249,115,22,0.3);
-    transition: all var(--transition);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 0.4rem;
+    width:100%;padding:.75rem;
+    background:linear-gradient(135deg,#f97316,#fb923c);color:#fff;
+    font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;
+    border:none;border-radius:var(--radius-sm);cursor:pointer;
+    box-shadow:0 4px 16px rgba(249,115,22,0.3);
+    transition:all var(--transition);
+    display:flex;align-items:center;justify-content:center;gap:8px;margin-top:.4rem;
   }
+  .btn-add:hover { background:linear-gradient(135deg,#ea6c0a,#f97316);box-shadow:0 6px 24px rgba(249,115,22,0.45);transform:translateY(-1px); }
+  .btn-add:active { transform:translateY(0); }
+  .btn-add:disabled { opacity:.5;cursor:not-allowed;transform:none;box-shadow:none; }
 
-  .btn-add:hover {
-    background: linear-gradient(135deg, #ea6c0a, #f97316);
-    box-shadow: 0 6px 24px rgba(249,115,22,0.45);
-    transform: translateY(-1px);
-  }
-
-  .btn-add:active { transform: translateY(0); }
-
-  /* ── TABLE PANEL ── */
+  /* TABLE PANEL */
   .table-panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
-    animation: fadeUp 0.4s ease 0.2s both;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow-sm);animation:fadeUp 0.4s ease 0.2s both;
   }
-
   .table-header {
-    padding: 1.2rem 1.6rem;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
+    padding:1.2rem 1.6rem;border-bottom:1px solid var(--border);
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   }
-
-  .search-wrap {
-    position: relative;
-    flex: 1;
-    min-width: 200px;
-    max-width: 340px;
-  }
-
-  .search-wrap .icon {
-    position: absolute;
-    left: 11px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    pointer-events: none;
-  }
-
+  .search-wrap { position:relative;flex:1;min-width:200px;max-width:340px; }
+  .search-wrap .icon { position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:.95rem;pointer-events:none; }
   #searchInput {
-    width: 100%;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 0.6rem 0.9rem 0.6rem 2.2rem;
-    font-size: 0.88rem;
-    font-family: 'DM Sans', sans-serif;
-    color: var(--text);
-    outline: none;
-    transition: border-color var(--transition), box-shadow var(--transition);
+    width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);
+    padding:.6rem .9rem .6rem 2.2rem;font-size:.88rem;font-family:'DM Sans',sans-serif;color:var(--text);
+    outline:none;transition:border-color var(--transition),box-shadow var(--transition);
   }
+  #searchInput:focus { border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow); }
+  #searchInput::placeholder { color:var(--text-dim); }
+  .result-count { font-size:.72rem;font-family:'DM Mono',monospace;color:var(--text-muted);white-space:nowrap; }
 
-  #searchInput:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-glow);
-  }
-
-  #searchInput::placeholder { color: var(--text-dim); }
-
-  .result-count {
-    font-size: 0.72rem;
-    font-family: 'DM Mono', monospace;
-    color: var(--text-muted);
-    white-space: nowrap;
-  }
-
-  /* ── TABLE ── */
-  .table-wrap {
-    overflow-x: auto;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
+  .table-wrap { overflow-x: auto; }
+  table { width:100%;border-collapse:collapse; }
   thead th {
-    padding: 0.75rem 1.2rem;
-    text-align: left;
-    font-size: 0.68rem;
-    font-family: 'DM Mono', monospace;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-muted);
-    background: var(--surface2);
-    border-bottom: 1px solid var(--border);
-    white-space: nowrap;
+    padding:.75rem 1.2rem;text-align:left;font-size:.68rem;font-family:'DM Mono',monospace;
+    font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);
+    background:var(--surface2);border-bottom:1px solid var(--border);white-space:nowrap;
   }
-
-  thead th:last-child { text-align: center; }
-
-  tbody tr {
-    border-bottom: 1px solid rgba(31,46,74,0.6);
-    transition: background var(--transition);
-    animation: rowIn 0.3s ease both;
-  }
-
-  tbody tr:hover { background: rgba(249,115,22,0.04); }
-  tbody tr:last-child { border-bottom: none; }
-
-  td {
-    padding: 0.85rem 1.2rem;
-    font-size: 0.88rem;
-    vertical-align: middle;
-  }
-
-  .td-name {
-    font-weight: 500;
-    color: var(--text);
-  }
-
-  .td-model {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.8rem;
-    color: var(--accent2);
-  }
-
-  /* Inline qty edit */
+  thead th:last-child { text-align:center; }
+  tbody tr { border-bottom:1px solid rgba(31,46,74,0.6);transition:background var(--transition);animation:rowIn .3s ease both; }
+  tbody tr:hover { background:rgba(249,115,22,0.04); }
+  tbody tr:last-child { border-bottom:none; }
+  td { padding:.85rem 1.2rem;font-size:.88rem;vertical-align:middle; }
+  .td-name  { font-weight:500;color:var(--text); }
+  .td-model { font-family:'DM Mono',monospace;font-size:.8rem;color:var(--accent2); }
   .qty-input {
-    width: 72px;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 0.35rem 0.5rem;
-    font-size: 0.88rem;
-    font-family: 'DM Mono', monospace;
-    color: var(--text);
-    text-align: center;
-    outline: none;
-    transition: border-color var(--transition), box-shadow var(--transition);
+    width:72px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;
+    padding:.35rem .5rem;font-size:.88rem;font-family:'DM Mono',monospace;color:var(--text);
+    text-align:center;outline:none;transition:border-color var(--transition),box-shadow var(--transition);
   }
-
-  .qty-input:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 2px var(--accent-glow);
-  }
-
-  td:last-child { text-align: center; }
-
+  .qty-input:focus { border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-glow); }
+  td:last-child { text-align:center; }
   .btn-remove {
-    width: 32px; height: 32px;
-    background: var(--danger-glow);
-    border: 1px solid rgba(239,68,68,0.2);
-    border-radius: 7px;
-    color: var(--danger);
-    font-size: 1rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all var(--transition);
-    line-height: 1;
+    width:32px;height:32px;background:var(--danger-glow);border:1px solid rgba(239,68,68,0.2);
+    border-radius:7px;color:var(--danger);font-size:1rem;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;transition:all var(--transition);
   }
+  .btn-remove:hover { background:rgba(239,68,68,0.25);border-color:rgba(239,68,68,0.5);transform:scale(1.12);box-shadow:0 0 12px rgba(239,68,68,0.3); }
 
-  .btn-remove:hover {
-    background: rgba(239,68,68,0.25);
-    border-color: rgba(239,68,68,0.5);
-    transform: scale(1.12);
-    box-shadow: 0 0 12px rgba(239,68,68,0.3);
-  }
+  /* LOADING / EMPTY */
+  .loading-row td { text-align:center;padding:3rem;color:var(--text-muted);font-family:'DM Mono',monospace;font-size:.8rem; }
+  .spinner { display:inline-block;width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;margin-right:8px;vertical-align:middle; }
+  .empty-state { padding:3.5rem 2rem;text-align:center;color:var(--text-muted); }
+  .empty-state .empty-icon { font-size:3rem;margin-bottom:1rem;opacity:.4; }
+  .empty-state p { font-size:.88rem;line-height:1.6; }
+  .empty-state strong { display:block;font-family:'Syne',sans-serif;font-size:1rem;color:var(--text-dim);margin-bottom:6px; }
 
-  /* ── EMPTY STATE ── */
-  .empty-state {
-    padding: 3.5rem 2rem;
-    text-align: center;
-    color: var(--text-muted);
-  }
-
-  .empty-state .empty-icon {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    opacity: 0.4;
-  }
-
-  .empty-state p {
-    font-size: 0.88rem;
-    line-height: 1.6;
-  }
-
-  .empty-state strong {
-    display: block;
-    font-family: 'Syne', sans-serif;
-    font-size: 1rem;
-    color: var(--text-dim);
-    margin-bottom: 6px;
-  }
-
-  /* ── TOAST ── */
+  /* TOAST */
   #toast {
-    position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    background: var(--surface3);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: var(--radius-sm);
-    padding: 0.75rem 1.2rem;
-    font-size: 0.85rem;
-    box-shadow: var(--shadow);
-    z-index: 9999;
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.25s, transform 0.25s;
-    pointer-events: none;
-    max-width: 280px;
+    position:fixed;bottom:2rem;right:2rem;
+    background:var(--surface3);border:1px solid var(--border);border-left:3px solid var(--accent);
+    border-radius:var(--radius-sm);padding:.75rem 1.2rem;font-size:.85rem;
+    box-shadow:var(--shadow);z-index:9999;opacity:0;transform:translateY(12px);
+    transition:opacity .25s,transform .25s;pointer-events:none;max-width:300px;
   }
+  #toast.show { opacity:1;transform:translateY(0); }
 
-  #toast.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(18px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes rowIn {
-    from { opacity: 0; transform: translateX(-8px); }
-    to   { opacity: 1; transform: translateX(0); }
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 600px) {
-    main { padding: 1.2rem 1rem 3rem; }
-    .header-inner { height: 60px; }
-    .header-meta span { display: none; }
-    .table-header { flex-direction: column; align-items: stretch; }
-    .search-wrap { max-width: 100%; }
-    #toast { right: 1rem; bottom: 1rem; left: 1rem; max-width: none; }
+  @media(max-width:600px){
+    main { padding:1.2rem 1rem 3rem; }
+    .header-inner { height:60px; }
+    .header-meta { display:none; }
+    .table-header { flex-direction:column;align-items:stretch; }
+    .search-wrap { max-width:100%; }
+    #toast { right:1rem;bottom:1rem;left:1rem;max-width:none; }
   }
 </style>
 </head>
@@ -556,84 +233,51 @@
         <span>Warehouse Management System</span>
       </div>
     </div>
-    <div class="header-meta">
-      <div class="live-dot"></div>
-      <span id="clock"></span>
+    <div class="header-right">
+      <div class="sync-status loading" id="syncStatus">
+        <div class="sync-dot"></div>
+        <span id="syncLabel">Connecting…</span>
+      </div>
+      <div class="header-meta" id="clock"></div>
     </div>
   </div>
 </header>
 
 <main>
-
-  <!-- Summary Cards -->
   <div class="summary-row">
     <div class="stat-card">
       <div class="stat-icon orange">📦</div>
-      <div class="stat-info">
-        <label>Total Items</label>
-        <div class="val" id="totalItems">0</div>
-      </div>
+      <div class="stat-info"><label>Total Items</label><div class="val" id="totalItems">0</div></div>
     </div>
     <div class="stat-card">
       <div class="stat-icon amber">🔢</div>
-      <div class="stat-info">
-        <label>Total Quantity</label>
-        <div class="val" id="totalQty">0</div>
-      </div>
+      <div class="stat-info"><label>Total Quantity</label><div class="val" id="totalQty">0</div></div>
     </div>
   </div>
 
   <div class="workspace">
-
-    <!-- Add Item Form -->
+    <!-- FORM -->
     <div class="form-card">
-      <div class="card-title">
-        ➕ Add Stock Item
-        <span class="chip">New Entry</span>
-      </div>
-
-      <div class="form-group">
-        <label>Item Name</label>
-        <input type="text" id="itemName" placeholder="e.g. Brake Pad" />
-      </div>
-      <div class="form-group">
-        <label>Model &amp; Year</label>
-        <input type="text" id="itemModel" placeholder="e.g. Toyota Camry 2020" />
-      </div>
-      <div class="form-group">
-        <label>Quantity</label>
-        <input type="number" id="itemQty" placeholder="e.g. 10" min="0" />
-      </div>
-
-      <button class="btn-add" onclick="addItem()">
-        <span>＋</span> Add Item
-      </button>
+      <div class="card-title">➕ Add Stock Item <span class="chip">New Entry</span></div>
+      <div class="form-group"><label>Item Name</label><input type="text" id="itemName" placeholder="e.g. Brake Pad" /></div>
+      <div class="form-group"><label>Model &amp; Year</label><input type="text" id="itemModel" placeholder="e.g. Toyota Camry 2020" /></div>
+      <div class="form-group"><label>Quantity</label><input type="number" id="itemQty" placeholder="e.g. 10" min="0" /></div>
+      <button class="btn-add" id="addBtn" onclick="addItem()"><span>＋</span> Add Item</button>
     </div>
 
-    <!-- Inventory Table -->
+    <!-- TABLE -->
     <div class="table-panel">
       <div class="table-header">
-        <div class="card-title" style="margin-bottom:0">
-          📋 Inventory
-        </div>
+        <div class="card-title" style="margin-bottom:0">📋 Inventory</div>
         <div class="search-wrap">
           <span class="icon">🔍</span>
           <input type="text" id="searchInput" placeholder="Search by name or model…" oninput="renderTable()" />
         </div>
         <div class="result-count" id="resultCount"></div>
       </div>
-
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Item Name</th>
-              <th>Model &amp; Year</th>
-              <th>Quantity</th>
-              <th>Action</th>
-            </tr>
-          </thead>
+          <thead><tr><th>#</th><th>Item Name</th><th>Model &amp; Year</th><th>Quantity</th><th>Action</th></tr></thead>
           <tbody id="tableBody"></tbody>
         </table>
         <div id="emptyState" class="empty-state" style="display:none">
@@ -643,176 +287,241 @@
         </div>
       </div>
     </div>
-
   </div>
 </main>
 
 <div id="toast"></div>
 
 <script>
-  // ── DATA ──────────────────────────────────────────────────────────────────
-  const LS_KEY = 'ghazi_inventory';
+// ─── CONFIG ────────────────────────────────────────────────────────────────
+const API_URL      = 'https://script.google.com/macros/s/AKfycbyc9CIJU2gf1xt11H2jHKdZqG-5RrCP47_T4fgNkmnwtFdmqdQPrgJf73O8dIYkkArY/exec';
+const LS_KEY       = 'ghazi_inventory_cache';
+const QTY_DEBOUNCE = 900;
 
-  function loadData() {
-    try { return JSON.parse(localStorage.getItem(LS_KEY)) || []; }
-    catch { return []; }
-  }
+let inventory = [];
+let qtyTimers = {};
+let isSyncing = false;
 
-  function saveData(arr) {
-    localStorage.setItem(LS_KEY, JSON.stringify(arr));
-  }
+// ─── SYNC STATUS ───────────────────────────────────────────────────────────
+function setSyncStatus(state, label) {
+  const el = document.getElementById('syncStatus');
+  el.className = 'sync-status ' + state;
+  document.getElementById('syncLabel').textContent = label;
+}
 
-  let inventory = loadData();
+// ─── LOCAL CACHE ───────────────────────────────────────────────────────────
+function loadCache() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY)) || []; }
+  catch { return []; }
+}
+function saveCache(arr) {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(arr)); } catch(e){}
+}
 
-  // ── ADD ITEM ──────────────────────────────────────────────────────────────
-  function addItem() {
-    const name  = document.getElementById('itemName').value.trim();
-    const model = document.getElementById('itemModel').value.trim();
-    const qty   = parseInt(document.getElementById('itemQty').value, 10);
-
-    if (!name)           return showToast('⚠️ Please enter an item name.');
-    if (!model)          return showToast('⚠️ Please enter model & year.');
-    if (isNaN(qty) || qty < 0) return showToast('⚠️ Enter a valid quantity.');
-
-    const item = {
-      id: Date.now(),
-      name, model, qty
-    };
-
-    inventory.unshift(item);
-    saveData(inventory);
+// ─── CLOUD LOAD ────────────────────────────────────────────────────────────
+async function loadFromCloud() {
+  setSyncStatus('loading', 'Loading…');
+  try {
+    const res  = await fetch(API_URL + '?action=getAll', { cache: 'no-store' });
+    const data = await res.json();
+    inventory  = (data.items || []).map(i => ({
+      id:  Number(i.id),
+      name:  String(i.name),
+      model: String(i.model),
+      qty:   Number(i.qty)
+    }));
+    saveCache(inventory);
     renderTable();
     updateStats();
-    showToast(`✅ "${name}" added to inventory.`);
-
-    document.getElementById('itemName').value  = '';
-    document.getElementById('itemModel').value = '';
-    document.getElementById('itemQty').value   = '';
-    document.getElementById('itemName').focus();
-  }
-
-  // ── REMOVE ITEM ───────────────────────────────────────────────────────────
-  function removeItem(id) {
-    const item = inventory.find(i => i.id === id);
-    inventory = inventory.filter(i => i.id !== id);
-    saveData(inventory);
+    setSyncStatus('ok', 'Live — All devices synced');
+  } catch (e) {
+    console.warn('Cloud load failed:', e);
+    inventory = loadCache();
     renderTable();
     updateStats();
-    if (item) showToast(`❌ "${item.name}" removed.`);
+    setSyncStatus('err', 'Offline — showing cache');
+    showToast('⚠️ Cannot reach server. Showing cached data.');
   }
+}
 
-  // ── UPDATE QTY ────────────────────────────────────────────────────────────
-  function updateQty(id, val) {
-    const n = parseInt(val, 10);
-    if (isNaN(n) || n < 0) return;
-    const item = inventory.find(i => i.id === id);
-    if (item) {
-      item.qty = n;
-      saveData(inventory);
-      updateStats();
-    }
-  }
-
-  // ── RENDER TABLE ──────────────────────────────────────────────────────────
-  function renderTable() {
-    const q = document.getElementById('searchInput').value.trim().toLowerCase();
-    const filtered = inventory.filter(item =>
-      item.name.toLowerCase().includes(q) ||
-      item.model.toLowerCase().includes(q)
-    );
-
-    const tbody = document.getElementById('tableBody');
-    const empty = document.getElementById('emptyState');
-    const count = document.getElementById('resultCount');
-
-    if (filtered.length === 0) {
-      tbody.innerHTML = '';
-      empty.style.display = 'block';
-      count.textContent = '0 results';
-      return;
-    }
-
-    empty.style.display = 'none';
-    count.textContent = `${filtered.length} result${filtered.length !== 1 ? 's' : ''}`;
-
-    tbody.innerHTML = filtered.map((item, i) => `
-      <tr>
-        <td style="color:var(--text-muted);font-family:'DM Mono',monospace;font-size:0.75rem">${String(i + 1).padStart(2, '0')}</td>
-        <td class="td-name">${escHtml(item.name)}</td>
-        <td class="td-model">${escHtml(item.model)}</td>
-        <td>
-          <input
-            class="qty-input"
-            type="number"
-            min="0"
-            value="${item.qty}"
-            onchange="updateQty(${item.id}, this.value)"
-            oninput="updateQty(${item.id}, this.value)"
-          />
-        </td>
-        <td>
-          <button class="btn-remove" onclick="removeItem(${item.id})" title="Remove item">✕</button>
-        </td>
-      </tr>
-    `).join('');
-  }
-
-  // ── STATS ─────────────────────────────────────────────────────────────────
-  function updateStats() {
-    const totalItems = inventory.length;
-    const totalQty   = inventory.reduce((s, i) => s + (i.qty || 0), 0);
-    animateNum('totalItems', totalItems);
-    animateNum('totalQty',   totalQty);
-  }
-
-  function animateNum(id, target) {
-    const el = document.getElementById(id);
-    const start = parseInt(el.textContent, 10) || 0;
-    const diff = target - start;
-    if (diff === 0) return;
-    const steps = 18;
-    let step = 0;
-    const t = setInterval(() => {
-      step++;
-      el.textContent = Math.round(start + diff * (step / steps));
-      if (step >= steps) clearInterval(t);
-    }, 18);
-  }
-
-  // ── TOAST ─────────────────────────────────────────────────────────────────
-  let toastTimer;
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
-  }
-
-  // ── UTILITIES ─────────────────────────────────────────────────────────────
-  function escHtml(s) {
-    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  }
-
-  // ── CLOCK ─────────────────────────────────────────────────────────────────
-  function updateClock() {
-    const now = new Date();
-    document.getElementById('clock').textContent =
-      now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  }
-  setInterval(updateClock, 1000);
-  updateClock();
-
-  // ── ENTER KEY ─────────────────────────────────────────────────────────────
-  ['itemName','itemModel','itemQty'].forEach(id => {
-    document.getElementById(id).addEventListener('keydown', e => {
-      if (e.key === 'Enter') addItem();
+// ─── CLOUD SAVE ────────────────────────────────────────────────────────────
+async function saveToCloud() {
+  saveCache(inventory);
+  isSyncing = true;
+  setSyncStatus('loading', 'Saving…');
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'save', items: inventory }),
     });
-  });
+    await res.json();
+    setSyncStatus('ok', 'Live — All devices synced');
+  } catch (e) {
+    setSyncStatus('err', 'Save failed — local only');
+    showToast('⚠️ Save failed. Check internet connection.');
+  }
+  isSyncing = false;
+}
 
-  // ── INIT ──────────────────────────────────────────────────────────────────
+// ─── ADD ITEM ──────────────────────────────────────────────────────────────
+async function addItem() {
+  const name  = document.getElementById('itemName').value.trim();
+  const model = document.getElementById('itemModel').value.trim();
+  const qty   = parseInt(document.getElementById('itemQty').value, 10);
+
+  if (!name)                 return showToast('⚠️ Please enter an item name.');
+  if (!model)                return showToast('⚠️ Please enter model & year.');
+  if (isNaN(qty) || qty < 0) return showToast('⚠️ Enter a valid quantity (0 or more).');
+
+  const btn = document.getElementById('addBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Saving…';
+
+  inventory.unshift({ id: Date.now(), name, model, qty });
   renderTable();
   updateStats();
+
+  document.getElementById('itemName').value  = '';
+  document.getElementById('itemModel').value = '';
+  document.getElementById('itemQty').value   = '';
+  document.getElementById('itemName').focus();
+
+  await saveToCloud();
+  showToast(`✅ "${name}" added to inventory.`);
+
+  btn.disabled = false;
+  btn.innerHTML = '<span>＋</span> Add Item';
+}
+
+// ─── REMOVE ITEM ───────────────────────────────────────────────────────────
+async function removeItem(id) {
+  const item = inventory.find(i => i.id === id);
+  inventory  = inventory.filter(i => i.id !== id);
+  renderTable();
+  updateStats();
+  await saveToCloud();
+  if (item) showToast(`❌ "${item.name}" removed from inventory.`);
+}
+
+// ─── UPDATE QTY (debounced) ────────────────────────────────────────────────
+function updateQty(id, val) {
+  const n = parseInt(val, 10);
+  if (isNaN(n) || n < 0) return;
+  const item = inventory.find(i => i.id === id);
+  if (!item) return;
+  item.qty = n;
+  updateStats();
+  clearTimeout(qtyTimers[id]);
+  qtyTimers[id] = setTimeout(saveToCloud, QTY_DEBOUNCE);
+}
+
+// ─── RENDER TABLE ──────────────────────────────────────────────────────────
+function renderTable() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const filtered = inventory.filter(i =>
+    i.name.toLowerCase().includes(q) || i.model.toLowerCase().includes(q)
+  );
+
+  const tbody = document.getElementById('tableBody');
+  const empty = document.getElementById('emptyState');
+  const count = document.getElementById('resultCount');
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    count.textContent = inventory.length === 0 ? '' : '0 results';
+    return;
+  }
+
+  empty.style.display = 'none';
+  count.textContent = `${filtered.length} result${filtered.length !== 1 ? 's' : ''}`;
+
+  tbody.innerHTML = filtered.map((item, i) => `
+    <tr>
+      <td style="color:var(--text-muted);font-family:'DM Mono',monospace;font-size:.75rem">
+        ${String(i + 1).padStart(2, '0')}
+      </td>
+      <td class="td-name">${esc(item.name)}</td>
+      <td class="td-model">${esc(item.model)}</td>
+      <td>
+        <input class="qty-input" type="number" min="0" value="${item.qty}"
+          onchange="updateQty(${item.id}, this.value)"
+          oninput="updateQty(${item.id}, this.value)" />
+      </td>
+      <td>
+        <button class="btn-remove" onclick="removeItem(${item.id})" title="Remove item">✕</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// ─── STATS ─────────────────────────────────────────────────────────────────
+function updateStats() {
+  animateNum('totalItems', inventory.length);
+  animateNum('totalQty',   inventory.reduce((s, i) => s + (i.qty || 0), 0));
+}
+
+function animateNum(id, target) {
+  const el    = document.getElementById(id);
+  const start = parseInt(el.textContent, 10) || 0;
+  const diff  = target - start;
+  if (!diff) return;
+  let step = 0;
+  const t = setInterval(() => {
+    step++;
+    el.textContent = Math.round(start + diff * (step / 18));
+    if (step >= 18) clearInterval(t);
+  }, 18);
+}
+
+// ─── TOAST ─────────────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ─── ESCAPE HTML ───────────────────────────────────────────────────────────
+function esc(s) {
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ─── CLOCK ─────────────────────────────────────────────────────────────────
+function updateClock() {
+  document.getElementById('clock').textContent =
+    new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ─── ENTER KEY ─────────────────────────────────────────────────────────────
+['itemName', 'itemModel', 'itemQty'].forEach(id =>
+  document.getElementById(id).addEventListener('keydown', e => {
+    if (e.key === 'Enter') addItem();
+  })
+);
+
+// ─── INIT ──────────────────────────────────────────────────────────────────
+// Show cached data instantly while cloud loads
+const cached = loadCache();
+if (cached.length > 0) {
+  inventory = cached;
+  renderTable();
+  updateStats();
+}
+
+document.getElementById('tableBody').innerHTML =
+  '<tr class="loading-row"><td colspan="5"><span class="spinner"></span> Syncing with Google Sheets…</td></tr>';
+
+loadFromCloud();
+
+// Auto-refresh every 30 seconds — shop PC sees warehouse changes automatically
+setInterval(() => { if (!isSyncing) loadFromCloud(); }, 30000);
 </script>
 </body>
 </html>
